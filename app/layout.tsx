@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TW:1X — Амир | Разработка, Физика, Спорт и Киберспорт",
+  title: "Портфолио Кьюпика | TW:1X — Амир (Разработка, Физика, Спорт, Лиги)",
   description:
-    "Личный сайт Амира (Tw1x), 14 лет: программирование, олимпиады по алгебре и математике, физика, 1 разряд по боксу и шахматам, лиги ACL и CISCUP по Block Strike.",
+    "Портфолио Кьюпика — личный сайт Амира (Tw1x), 14 лет: программирование, олимпиады по алгебре и математике, физика, 1 разряд по боксу и шахматам, лиги ACL и CISCUP по Block Strike.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

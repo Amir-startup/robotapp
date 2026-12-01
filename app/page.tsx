@@ -1,5 +1,6 @@
 import { TopBar } from "./components/TopBar";
 import { HeroStack } from "./components/HeroStack";
+import { KineticPortfolioSection } from "./components/KineticPortfolioSection";
 import { DomainGrid } from "./components/DomainGrid";
 import { HighlightCards } from "./components/HighlightCards";
 import { InteractiveManifesto } from "./components/InteractiveManifesto";
@@ -13,6 +14,7 @@ export default function Home() {
       <TopBar />
       <main className="flex-1">
         <HeroStack />
+        <KineticPortfolioSection />
         <DomainGrid />
         <HighlightCards />
         <InteractiveManifesto />

@@ -206,6 +206,59 @@ const ARCHIVE_FOLDERS: ArchiveFolder[] = [
   },
 ];
 
+function RotatingCupidBadge() {
+  return (
+    <a
+      href="#kinetic"
+      title="Перейти к 3D витрине: Портфолио Кьюпика"
+      className="group relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center select-none"
+    >
+      {/* Continuously rotating outer circular typography ring */}
+      <svg
+        viewBox="0 0 180 180"
+        className="w-full h-full animate-spin-slow group-hover:scale-105 transition-transform duration-300"
+      >
+        <defs>
+          <path
+            id="cupidSealPath"
+            d="M 90, 90 m -66, 0 a 66,66 0 1,1 132,0 a 66,66 0 1,1 -132,0"
+          />
+        </defs>
+        <circle
+          cx="90"
+          cy="90"
+          r="84"
+          fill="rgba(255,255,255,0.55)"
+          stroke="rgba(20,20,20,0.16)"
+          strokeWidth="1"
+        />
+        <text
+          fill="#141414"
+          fontSize="11.2"
+          fontWeight="600"
+          letterSpacing="2.3"
+          className="font-mono uppercase"
+        >
+          <textPath href="#cupidSealPath" startOffset="0%">
+            ПОРТФОЛИО КЬЮПИКА ★ АМИР TW1X ★
+          </textPath>
+        </text>
+      </svg>
+
+      {/* Inner counter-rotating dashed orbital ring */}
+      <div className="pointer-events-none absolute w-20 h-20 rounded-full border border-dashed border-[#ff5c00]/70 animate-spin-reverse" />
+
+      {/* Center 3D continuously rotating core */}
+      <div className="pointer-events-none absolute w-12 h-12 rounded-full bg-[#141414] text-white flex flex-col items-center justify-center shadow-lg animate-orbit-3d">
+        <span className="font-mono text-[8px] text-[#b8f28a] tracking-widest">
+          КЬЮПИК
+        </span>
+        <span className="font-mono text-[9px] font-bold">TW1X</span>
+      </div>
+    </a>
+  );
+}
+
 export function HeroStack() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -228,9 +281,20 @@ export function HeroStack() {
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100vh-44px)] w-full bg-[#e8e6e1] border-b border-black/10 flex flex-col justify-between overflow-hidden px-4 md:px-8 py-6"
+      className="relative min-h-[calc(100vh-48px)] w-full bg-[#eae8e2] border-b border-black/10 flex flex-col justify-between overflow-hidden px-4 md:px-8 py-6"
     >
-      {/* Subtle desk surface grid */}
+      {/* Ambient studio lighting blobs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-[#cbbcf6]/35 blur-3xl animate-aurora"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 right-1/4 w-[380px] h-[380px] rounded-full bg-[#c6f1f7]/45 blur-3xl animate-aurora"
+        style={{ animationDelay: "3s" }}
+      />
+
+      {/* Tactile paper grain & dot matrix */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-35 paper-grain"
@@ -245,36 +309,56 @@ export function HeroStack() {
         }}
       />
 
-      {/* Mobile header */}
-      <div className="relative z-10 flex items-center justify-between md:hidden pb-4">
+      {/* Registration corner marks */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute top-4 left-4 w-3 h-3 border-t border-l border-black/25"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute top-4 right-4 w-3 h-3 border-t border-r border-black/25"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute bottom-4 left-4 w-3 h-3 border-b border-l border-black/25"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute bottom-4 right-4 w-3 h-3 border-b border-r border-black/25"
+      />
+
+      {/* Mobile header with rotating badge */}
+      <div className="relative z-10 flex items-center justify-between md:hidden pb-4 gap-3">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
-            АРХИВ ПАПОК // TW1X
+            ПОРТФОЛИО КЬЮПИКА // TW1X
           </p>
           <h1 className="text-xl font-semibold tracking-tight text-[#141414]">
             Амир «Tw1x»
           </h1>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider bg-[#f4ebd9] border border-black/15 px-2.5 py-1">
-          7 папок
-        </span>
+        <RotatingCupidBadge />
       </div>
 
       {/* Main 3-column Physical Archive Cabinet stage */}
-      <div className="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-[190px_1fr_190px] lg:grid-cols-[230px_1fr_230px] items-center gap-6 max-w-[1400px] w-full mx-auto">
+      <div className="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-[200px_1fr_200px] lg:grid-cols-[240px_1fr_240px] items-center gap-6 max-w-[1400px] w-full mx-auto">
         {/* Left info */}
-        <div className="hidden md:flex flex-col gap-1.5 self-center">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+        <div className="hidden md:flex flex-col gap-2 self-center">
+          <div className="inline-flex items-center gap-1.5 bg-[#141414] text-white px-2.5 py-1 w-fit font-mono text-[9px] uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff8fe5] animate-pulse" />
+            <span>ПОРТФОЛИО КЬЮПИКА</span>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 mt-1">
             {activeFolder.fileNo} · {activeFolder.category}
           </span>
           <h1 className="text-xl lg:text-2xl font-semibold tracking-tight text-[#141414]">
             Амир «Tw1x»
           </h1>
-          <p className="text-xs text-neutral-600 leading-relaxed mt-1 max-w-[205px]">
+          <p className="text-xs text-neutral-600 leading-relaxed max-w-[210px]">
             Наведи на папку, чтобы выдвинуть листы, или нажми, чтобы раскрыть архивное
             дело на столе.
           </p>
-          <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] text-[#141414] bg-white/70 border border-black/10 px-2 py-1 w-fit">
+          <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-[10px] text-[#141414] bg-white/75 border border-black/10 px-2.5 py-1 w-fit shadow-xs">
             <span
               className="w-2 h-2 rounded-full"
               style={{ backgroundColor: activeFolder.accentColor }}
@@ -319,7 +403,6 @@ export function HeroStack() {
                     style={{ backgroundColor: folder.folderBackBg }}
                     className="relative h-6 w-full rounded-t-sm border-x border-t border-black/20 paper-grain"
                   >
-                    {/* Physical staggered folder tab */}
                     <div
                       style={{
                         left: `${folder.tabOffsetPct}%`,
@@ -339,7 +422,6 @@ export function HeroStack() {
 
                   {/* 2. Inner crisp paper sheets peeking out & sliding UP on hover */}
                   <div className="relative w-full h-0 overflow-visible">
-                    {/* Back paper sheet */}
                     <div
                       style={{
                         transform: isHovered
@@ -354,7 +436,6 @@ export function HeroStack() {
                       </div>
                     </div>
 
-                    {/* Front ruled paper sheet with paperclip */}
                     <div
                       style={{
                         transform: isHovered
@@ -367,7 +448,6 @@ export function HeroStack() {
                         <span className="font-mono text-[8px] font-semibold uppercase tracking-wider text-[#141414]">
                           {folder.docPreviewLines[1]}
                         </span>
-                        {/* Metal paperclip */}
                         <span className="w-3 h-4 rounded-full border border-neutral-400 -mt-3 bg-transparent" />
                       </div>
                       <div className="space-y-1">
@@ -377,7 +457,7 @@ export function HeroStack() {
                     </div>
                   </div>
 
-                  {/* 3. Front hinged folder pocket flap (opens toward viewer in 3D on hover!) */}
+                  {/* 3. Front hinged folder pocket flap */}
                   <div
                     style={{
                       backgroundColor: folder.folderBg,
@@ -388,7 +468,6 @@ export function HeroStack() {
                     }}
                     className={`relative z-20 w-full border border-black/20 rounded-b-sm px-4 py-3.5 sm:px-5 sm:py-4 folder-pocket-shadow paper-grain transition-all duration-500 transition-paper ${folder.textClass}`}
                   >
-                    {/* Physical fold crease line near top edge */}
                     <div className="absolute top-1.5 left-3 right-3 h-px bg-black/10" />
 
                     <div className="flex items-center justify-between gap-3 pt-1">
@@ -406,7 +485,6 @@ export function HeroStack() {
                         </p>
                       </div>
 
-                      {/* Stamped badge + open hint */}
                       <div className="shrink-0 flex flex-col items-end gap-1">
                         <span
                           style={{ borderColor: folder.accentColor }}
@@ -426,30 +504,33 @@ export function HeroStack() {
           </div>
         </div>
 
-        {/* Right info */}
-        <div className="hidden md:flex flex-col items-end text-right self-center">
-          <span className="text-sm font-medium text-[#141414]">
-            7 архивных папок
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 mt-1">
-            Кликни по папке для открытия
-          </span>
+        {/* Right column with continuous rotating seal "ПОРТФОЛИО КЬЮПИКА" */}
+        <div className="hidden md:flex flex-col items-end text-right self-center gap-4">
+          <RotatingCupidBadge />
+          <div>
+            <span className="text-sm font-medium text-[#141414] block">
+              7 архивных папок
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 mt-1 block">
+              Кликни по папке для открытия
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Bottom edge bar */}
       <div className="relative z-10 flex items-end justify-between pt-6 max-w-[1400px] w-full mx-auto">
         <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-600 leading-snug">
-          <div>АРХИВ TW1X // АМИР · 14 ЛЕТ</div>
+          <div>ПОРТФОЛИО КЬЮПИКА // АМИР · TW1X · 14 ЛЕТ</div>
           <div>НАЖМИ НА ЛЮБУЮ ПАПКУ, ЧТОБЫ ДОСТАТЬ ДОКУМЕНТЫ</div>
         </div>
 
         <a
-          href="#about"
+          href="#kinetic"
           className="inline-flex items-center gap-2 bg-white border border-black/20 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-[#141414] hover:bg-[#141414] hover:text-white transition-colors shadow-xs"
         >
           <span className="w-1.5 h-1.5 bg-[#ff5c00]" />
-          <span>ВСЕ РАЗДЕЛЫ ↓</span>
+          <span>3D ВИТРИНА ↓</span>
         </a>
       </div>
 
@@ -465,7 +546,6 @@ export function HeroStack() {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-4xl animate-desk-open"
           >
-            {/* Top protruding folder tab on the opened dossier */}
             <div className="flex items-end justify-between px-4">
               <div
                 style={{ backgroundColor: openedFolder.folderBackBg }}
@@ -482,12 +562,10 @@ export function HeroStack() {
               </button>
             </div>
 
-            {/* Two-leaf physical folder open flat on desk */}
             <div
               style={{ backgroundColor: openedFolder.folderBg }}
               className="relative grid grid-cols-1 md:grid-cols-2 border border-black/30 shadow-2xl paper-grain overflow-hidden"
             >
-              {/* Realistic central spine crease shadow */}
               <div
                 aria-hidden="true"
                 className="hidden md:block pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-6 z-20"
@@ -497,7 +575,6 @@ export function HeroStack() {
                 }}
               />
 
-              {/* LEFT LEAF: Inside folder pocket & stamped index summary */}
               <div
                 className={`relative p-6 sm:p-8 flex flex-col justify-between gap-6 border-b md:border-b-0 md:border-r border-black/15 ${openedFolder.textClass}`}
               >
@@ -522,14 +599,16 @@ export function HeroStack() {
                   </p>
                 </div>
 
-                {/* Inner card pocket at bottom of left leaf */}
                 <div className="bg-black/10 border border-black/15 p-4 backdrop-blur-xs">
                   <div className="font-mono text-[9px] uppercase tracking-wider opacity-70 mb-2">
                     КЛЮЧЕВЫЕ ДАННЫЕ КАРТОЧКИ
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     {openedFolder.facts.map((fact) => (
-                      <div key={fact.label} className="bg-white/85 text-[#141414] p-2 border border-black/10">
+                      <div
+                        key={fact.label}
+                        className="bg-white/85 text-[#141414] p-2 border border-black/10"
+                      >
                         <div className="font-mono text-[8px] uppercase text-neutral-500">
                           {fact.label}
                         </div>
@@ -542,14 +621,12 @@ export function HeroStack() {
                 </div>
               </div>
 
-              {/* RIGHT LEAF: Crisp white archival paper sheet clipped inside */}
               <div className="p-5 sm:p-7 flex flex-col justify-between bg-black/5">
                 <div className="relative bg-[#fcfaf5] text-[#141414] border border-black/15 p-5 sm:p-6 paper-sheet-shadow animate-sheet-unfold">
-                  {/* Metallic clip at top of paper */}
                   <div className="absolute -top-2.5 right-6 w-4 h-7 rounded-full border-2 border-neutral-400 bg-transparent pointer-events-none" />
 
                   <div className="flex items-center justify-between border-b border-black/10 pb-3 mb-4 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-                    <span>ДОКУМЕНТ // АМИР «TW1X»</span>
+                    <span>ПОРТФОЛИО КЬЮПИКА // АМИР «TW1X»</span>
                     <span>14 ЛЕТ</span>
                   </div>
 
@@ -579,7 +656,8 @@ export function HeroStack() {
                         type="button"
                         onClick={() =>
                           setOpenIdx(
-                            (openIdx - 1 + ARCHIVE_FOLDERS.length) % ARCHIVE_FOLDERS.length
+                            (openIdx - 1 + ARCHIVE_FOLDERS.length) %
+                              ARCHIVE_FOLDERS.length
                           )
                         }
                         className="font-mono text-[10px] uppercase px-2.5 py-1.5 border border-black/15 bg-white hover:bg-neutral-100 cursor-pointer"

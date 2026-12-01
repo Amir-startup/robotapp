@@ -28,9 +28,10 @@ export function PaletteFooter() {
       {/* Top interactive palette switcher + columns */}
       <div className="relative z-10 max-w-[1400px] w-full mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-black/10">
-          <span className="font-mono text-[10px] uppercase tracking-wider font-semibold">
-            АМИР «TW1X» // ЛИЧНОЕ ПОРТФОЛИО
-          </span>
+          <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-wider font-semibold">
+            <span className="inline-block w-3 h-3 border border-[#141414] animate-spin-slow" />
+            <span>ПОРТФОЛИО КЬЮПИКА // АМИР «TW1X»</span>
+          </div>
 
           <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider">
             <span className="mr-1 opacity-70">ТЕМА ФУТЕРА:</span>
@@ -51,23 +52,23 @@ export function PaletteFooter() {
           </div>
         </div>
 
-        {/* Footer Columns matching 0:28-0:32 */}
+        {/* Footer Columns */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 py-10 font-mono text-[10px] uppercase tracking-wider">
           <div className="space-y-2">
             <div className="opacity-60 mb-3">НАВИГАЦИЯ</div>
             <div>
               <a href="#hero" className="hover:underline">
-                ГЛАВНАЯ
+                ГЛАВНАЯ (ПАПКИ)
+              </a>
+            </div>
+            <div>
+              <a href="#kinetic" className="hover:underline">
+                ПОРТФОЛИО КЬЮПИКА 3D
               </a>
             </div>
             <div>
               <a href="#about" className="hover:underline">
                 ОБО МНЕ
-              </a>
-            </div>
-            <div>
-              <a href="#highlights" className="hover:underline">
-                РАЗРЯДЫ И ОЛИМПИАДЫ
               </a>
             </div>
             <div>
@@ -106,8 +107,8 @@ export function PaletteFooter() {
       {/* Bottom bar + giant TW:1X watermark */}
       <div className="relative z-10 max-w-[1400px] w-full mx-auto flex items-end justify-between pt-8">
         <div className="font-mono text-[10px] uppercase tracking-wider opacity-75">
-          <div>14 ЛЕТ · АМИР · TW1X</div>
-          <div className="mt-1">BUILT IN NEXT.JS</div>
+          <div>ПОРТФОЛИО КЬЮПИКА · 14 ЛЕТ · АМИР · TW1X</div>
+          <div className="mt-1">BUILT IN NEXT.JS 16</div>
         </div>
 
         <div

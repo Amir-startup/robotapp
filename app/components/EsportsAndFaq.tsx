@@ -14,7 +14,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Как ты вообще попал в киберспортивные лиги?",
-    a: "Сначала я пробовал стримить, но забросил стриминг на самом старте из-за нехватки времени. Зато меня заметили и порекомендовали за мой игровой скилл — после этого я пошёл играть в лиги и начал стабильно выступать с командой.",
+    a: "Сначала я пробовал стримить, но забросил стриминг на самом старте из-за нехватки времени. Зато меня заметили и порекомендовали именно за мой игровой скилл — после этого я пошёл играть в лиги и начал стабильно выступать с командой.",
   },
   {
     q: "Как у тебя обстоят дела с учёбой, физикой и олимпиадами?",
@@ -49,7 +49,7 @@ export function EsportsAndFaq() {
   return (
     <section id="esports" className="w-full bg-white border-b border-black/10">
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* LEFT HALF: Lavender Showreel / Physical Archive Dossier */}
+        {/* LEFT HALF: Lavender Showreel / Physical Tabbed Archive Dossier */}
         <div className="bg-[#cbbcf6] p-6 md:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-black/10 flex flex-col justify-between gap-10 paper-grain">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#141414]/70">
@@ -61,17 +61,17 @@ export function EsportsAndFaq() {
             </h2>
           </div>
 
-          {/* Physical Archive Folder with Die-Cut Divider Tabs */}
-          <div className="relative pt-4">
-            {/* Protruding physical divider tabs */}
-            <div className="grid grid-cols-3 gap-1.5 px-2 font-mono text-[10px] uppercase tracking-wider">
+          {/* Physical Archive Binder with protruding top divider tabs */}
+          <div className="relative pt-2">
+            {/* Protruding manila/colored file divider tabs */}
+            <div className="flex items-end gap-1.5 px-2">
               <button
                 type="button"
                 onClick={() => setTab("leagues")}
-                className={`py-2 px-2 rounded-t-md border-x border-t border-black/25 text-center transition-all duration-300 transition-paper cursor-pointer ${
+                className={`px-3 py-1.5 rounded-t-md border-x border-t border-black/25 font-mono text-[9px] uppercase tracking-wider transition-all duration-300 transition-paper cursor-pointer ${
                   tab === "leagues"
-                    ? "bg-[#141414] text-white font-semibold -translate-y-1 shadow-md"
-                    : "bg-[#ded3fb] text-[#141414]/75 hover:bg-[#e9e1fc]"
+                    ? "bg-[#141414] text-white -translate-y-1 font-semibold shadow-sm"
+                    : "bg-[#e5dcc9] text-[#141414] hover:-translate-y-0.5"
                 }`}
               >
                 01 · ACL & CISCUP
@@ -79,10 +79,10 @@ export function EsportsAndFaq() {
               <button
                 type="button"
                 onClick={() => setTab("path")}
-                className={`py-2 px-2 rounded-t-md border-x border-t border-black/25 text-center transition-all duration-300 transition-paper cursor-pointer ${
+                className={`px-3 py-1.5 rounded-t-md border-x border-t border-black/25 font-mono text-[9px] uppercase tracking-wider transition-all duration-300 transition-paper cursor-pointer ${
                   tab === "path"
-                    ? "bg-[#141414] text-white font-semibold -translate-y-1 shadow-md"
-                    : "bg-[#ded3fb] text-[#141414]/75 hover:bg-[#e9e1fc]"
+                    ? "bg-[#141414] text-white -translate-y-1 font-semibold shadow-sm"
+                    : "bg-[#dfd4ed] text-[#141414] hover:-translate-y-0.5"
                 }`}
               >
                 02 · ПУТЬ В ЛИГИ
@@ -90,39 +90,38 @@ export function EsportsAndFaq() {
               <button
                 type="button"
                 onClick={() => setTab("tiktok")}
-                className={`py-2 px-2 rounded-t-md border-x border-t border-black/25 text-center transition-all duration-300 transition-paper cursor-pointer ${
+                className={`px-3 py-1.5 rounded-t-md border-x border-t border-black/25 font-mono text-[9px] uppercase tracking-wider transition-all duration-300 transition-paper cursor-pointer ${
                   tab === "tiktok"
-                    ? "bg-[#141414] text-white font-semibold -translate-y-1 shadow-md"
-                    : "bg-[#ded3fb] text-[#141414]/75 hover:bg-[#e9e1fc]"
+                    ? "bg-[#141414] text-white -translate-y-1 font-semibold shadow-sm"
+                    : "bg-[#cdeaf0] text-[#141414] hover:-translate-y-0.5"
                 }`}
               >
                 03 · TIKTOK ×2
               </button>
             </div>
 
-            {/* Folder Cover & Inner Sliding Paper Document */}
-            <div className="bg-[#141414] text-white border border-black/25 p-3 sm:p-4 folder-pocket-shadow">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 font-mono text-[10px] uppercase tracking-wider">
-                <div className="flex items-center gap-2">
+            {/* Folder Cover */}
+            <div className="bg-[#141414] text-white border border-black/30 p-3 sm:p-4 folder-pocket-shadow">
+              <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10 font-mono text-[9px] uppercase tracking-wider text-neutral-400">
+                <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#ff5c00]" />
-                  <span className="w-2 h-2 rounded-full bg-[#b8f28a]" />
-                  <span className="text-neutral-400 ml-1">АРХИВ_ЛИГ_TW1X</span>
-                </div>
-                <span className="text-[#cbbcf6]">ROBLOX // BS</span>
+                  <span>АРХИВНАЯ ПАПКА // TW1X ESPORTS</span>
+                </span>
+                <span className="text-[#cbbcf6]">ROBLOX · BS</span>
               </div>
 
-              {/* Inner Archival Sheet (re-animates like pulling a new sheet on tab switch!) */}
+              {/* Sliding white archival paper sheet inside binder (re-animates on tab change) */}
               <div
                 key={tab}
-                className="relative bg-[#fcfaf5] text-[#141414] border border-black/15 p-5 sm:p-6 min-h-[215px] flex flex-col justify-between gap-5 paper-sheet-shadow animate-sheet-unfold"
+                className="relative bg-[#fcfaf5] text-[#141414] border border-black/20 p-5 sm:p-6 min-h-[225px] flex flex-col justify-between gap-5 paper-sheet-shadow animate-sheet-unfold"
               >
-                {/* Paperclip accent */}
-                <div className="absolute -top-2 right-5 w-3.5 h-6 rounded-full border-2 border-neutral-400 pointer-events-none" />
+                {/* Metal clip at top-right of sheet */}
+                <div className="absolute -top-2.5 right-6 w-3.5 h-6 rounded-full border-2 border-neutral-400 bg-transparent pointer-events-none" />
 
                 {tab === "leagues" && (
                   <>
                     <div className="flex flex-col gap-2">
-                      <span className="inline-block w-fit bg-[#b8f28a] text-[#141414] border border-black/15 font-mono text-[10px] font-semibold px-2 py-0.5">
+                      <span className="inline-block w-fit bg-[#b8f28a] text-[#141414] border border-black/15 font-mono text-[9px] font-semibold px-2 py-0.5">
                         PRIZE ROSTER // ACTIVE
                       </span>
                       <h3 className="text-lg sm:text-xl font-semibold tracking-tight">
@@ -134,24 +133,18 @@ export function EsportsAndFaq() {
                         турниры и занимаем призовые места.
                       </p>
                     </div>
-                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-black/10 font-mono text-[10px]">
+                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-sky-200 font-mono text-[10px]">
                       <div>
-                        <div className="text-neutral-400">ЛИГИ</div>
-                        <div className="text-[#141414] font-semibold mt-0.5">
-                          ACL · CISCUP
-                        </div>
+                        <div className="text-neutral-500">ЛИГИ</div>
+                        <div className="font-semibold mt-0.5">ACL · CISCUP</div>
                       </div>
                       <div>
-                        <div className="text-neutral-400">ФОРМАТ</div>
-                        <div className="text-[#141414] font-semibold mt-0.5">
-                          5V5 · ПРАКИ
-                        </div>
+                        <div className="text-neutral-500">ФОРМАТ</div>
+                        <div className="font-semibold mt-0.5">5V5 · ПРАКИ</div>
                       </div>
                       <div>
-                        <div className="text-neutral-400">РЕЗУЛЬТАТ</div>
-                        <div className="text-emerald-700 font-bold mt-0.5">
-                          ПРИЗОВЫЕ
-                        </div>
+                        <div className="text-neutral-500">РЕЗУЛЬТАТ</div>
+                        <div className="text-emerald-700 font-bold mt-0.5">ПРИЗОВЫЕ</div>
                       </div>
                     </div>
                   </>
@@ -160,28 +153,26 @@ export function EsportsAndFaq() {
                 {tab === "path" && (
                   <>
                     <div className="flex flex-col gap-2">
-                      <span className="inline-block w-fit bg-[#ff8fe5] text-[#141414] border border-black/15 font-mono text-[10px] font-semibold px-2 py-0.5">
+                      <span className="inline-block w-fit bg-[#ff8fe5] text-[#141414] border border-black/15 font-mono text-[9px] font-semibold px-2 py-0.5">
                         EX-STREAMER → LEAGUE PLAYER
                       </span>
                       <h3 className="text-lg sm:text-xl font-semibold tracking-tight">
                         От стримов на старте — к рекомендациям за скилл
                       </h3>
                       <p className="text-sm text-neutral-700 leading-relaxed">
-                        Раньше начинал стримить, но забросил в начале пути из-за нехватки
-                        времени. Однако меня заметили и порекомендовали именно из-за моего
-                        уровня игры — так я вышел на турнирную сцену лиг.
+                        Раньше начинал стримить, но забросил в начале пути из-за
+                        нехватки времени. Однако меня заметили и порекомендовали именно
+                        из-за моего уровня игры — так я вышел на турнирную сцену лиг.
                       </p>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 pt-3 border-t border-black/10 font-mono text-[10px]">
+                    <div className="grid grid-cols-2 gap-2 pt-3 border-t border-sky-200 font-mono text-[10px]">
                       <div>
-                        <div className="text-neutral-400">СТРИМИНГ</div>
-                        <div className="text-[#141414] font-semibold mt-0.5">
-                          ПАУЗА (НЕТ ВРЕМЕНИ)
-                        </div>
+                        <div className="text-neutral-500">СТРИМИНГ</div>
+                        <div className="font-semibold mt-0.5">ПАУЗА (НЕТ ВРЕМЕНИ)</div>
                       </div>
                       <div>
-                        <div className="text-neutral-400">ИНВАЙТ</div>
-                        <div className="text-[#a8218c] font-bold mt-0.5">
+                        <div className="text-neutral-500">ИНВАЙТ</div>
+                        <div className="text-purple-700 font-bold mt-0.5">
                           ЗА ИГРОВОЙ СКИЛЛ
                         </div>
                       </div>
@@ -192,27 +183,25 @@ export function EsportsAndFaq() {
                 {tab === "tiktok" && (
                   <>
                     <div className="flex flex-col gap-2">
-                      <span className="inline-block w-fit bg-[#c6f1f7] text-[#141414] border border-black/15 font-mono text-[10px] font-semibold px-2 py-0.5">
+                      <span className="inline-block w-fit bg-[#c6f1f7] text-[#141414] border border-black/15 font-mono text-[9px] font-semibold px-2 py-0.5">
                         MEDIA PRESENCE
                       </span>
                       <h3 className="text-lg sm:text-xl font-semibold tracking-tight">
                         2 аккаунта в TikTok
                       </h3>
                       <p className="text-sm text-neutral-700 leading-relaxed">
-                        Веду 2 аккаунта в TikTok. Основной фокус сейчас всё равно на учёбе,
-                        программировании, физике и турнирной практике с командой.
+                        Веду 2 аккаунта в TikTok. Основной фокус сейчас всё равно на
+                        учёбе, программировании, физике и турнирной практике с командой.
                       </p>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 pt-3 border-t border-black/10 font-mono text-[10px]">
+                    <div className="grid grid-cols-2 gap-2 pt-3 border-t border-sky-200 font-mono text-[10px]">
                       <div>
-                        <div className="text-neutral-400">TIKTOK</div>
-                        <div className="text-[#141414] font-semibold mt-0.5">
-                          2 АККАУНТА
-                        </div>
+                        <div className="text-neutral-500">TIKTOK</div>
+                        <div className="font-semibold mt-0.5">2 АККАУНТА</div>
                       </div>
                       <div>
-                        <div className="text-neutral-400">НИК</div>
-                        <div className="text-[#0c6c78] font-bold mt-0.5">TW1X</div>
+                        <div className="text-neutral-500">НИК</div>
+                        <div className="text-sky-700 font-bold mt-0.5">TW1X</div>
                       </div>
                     </div>
                   </>
@@ -251,21 +240,21 @@ export function EsportsAndFaq() {
                       </span>
                       <span
                         className={`font-mono text-sm text-neutral-500 shrink-0 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : "rotate-0"
+                          isOpen ? "rotate-180 text-[#ff5c00]" : "rotate-0"
                         }`}
                       >
                         {isOpen ? "−" : "+"}
                       </span>
                     </button>
 
-                    {/* Smooth weighted unfold animation using CSS grid-template-rows */}
+                    {/* Smooth weighted unfold */}
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 transition-weighted ${
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                         isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="pt-3 text-sm text-neutral-600 leading-relaxed pr-6">
+                        <p className="mt-3 text-sm text-neutral-600 leading-relaxed pr-6">
                           {item.a}
                         </p>
                       </div>
