@@ -1,9 +1,13 @@
 "use client";
 
+import { useState } from "react";
+
 interface DomainItem {
   num: string;
+  tab: string;
   title: string;
   caption: string;
+  hiddenNote: string;
   tags: string[];
   artwork: React.ReactNode;
 }
@@ -11,12 +15,14 @@ interface DomainItem {
 const DOMAINS: DomainItem[] = [
   {
     num: "01",
+    tab: "FILE // DEV",
     title: "Программирование и фриланс",
     caption:
       "В прошлом занимался фрилансом и создал собственный проект, где собралось более 200 человек. Сейчас активно качаю разработку и информатику.",
+    hiddenNote: "АРХИВ ПРОЕКТА: 200+ УЧАСТНИКОВ · СЕЙЧАС В ФОКУСЕ: КОД",
     tags: ["CODE", "200+ USERS", "FREELANCE"],
     artwork: (
-      <div className="relative w-full h-36 bg-[#1d2cff] overflow-hidden flex items-center justify-center border border-black/10 group-hover:scale-[1.03] transition-transform duration-300">
+      <div className="relative w-full h-36 bg-[#1d2cff] overflow-hidden flex items-center justify-center border border-black/15">
         <div
           className="absolute inset-0 opacity-65"
           style={{
@@ -35,12 +41,14 @@ const DOMAINS: DomainItem[] = [
   },
   {
     num: "02",
+    tab: "FILE // SCIENCE",
     title: "Олимпиады и точные науки",
     caption:
       "Занимал 1–2 места на олимпиадах по алгебре и математике. Обожаю физику, алгебру, геометрию и информатику — всё, где работает логика.",
+    hiddenNote: "ПРИЗЁР ОЛИМПИАД · АЛГЕБРА · ГЕОМЕТРИЯ · ФИЗИКА",
     tags: ["АЛГЕБРА", "ФИЗИКА", "ГЕОМЕТРИЯ"],
     artwork: (
-      <div className="relative w-full h-36 bg-[#f5edd2] overflow-hidden flex items-center justify-center border border-black/10 group-hover:scale-[1.03] transition-transform duration-300">
+      <div className="relative w-full h-36 bg-[#f5edd2] overflow-hidden flex items-center justify-center border border-black/15">
         <svg viewBox="0 0 180 120" className="w-40 h-28" fill="none">
           <polygon
             points="90,14 150,96 30,96"
@@ -48,7 +56,14 @@ const DOMAINS: DomainItem[] = [
             stroke="#141414"
             strokeWidth="1.5"
           />
-          <circle cx="90" cy="68" r="24" stroke="#141414" strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle
+            cx="90"
+            cy="68"
+            r="24"
+            stroke="#141414"
+            strokeWidth="1.5"
+            strokeDasharray="3 3"
+          />
           <path d="M30 96 L150 38" stroke="#ff5c00" strokeWidth="1.5" />
           <text
             x="90"
@@ -64,12 +79,14 @@ const DOMAINS: DomainItem[] = [
   },
   {
     num: "03",
+    tab: "FILE // RANKS",
     title: "Бокс и шахматы (1 разряд)",
     caption:
       "С детства в боевых искусствах: в 12 лет занял 2 место на городе по боксу и получил 1 разряд. В шахматах тоже 1 разряд — играл за школу на городе и области.",
+    hiddenNote: "ДВА 1-Х РАЗРЯДА · РИНГ В 12 ЛЕТ + ОБЛАСТНЫЕ ШАХМАТЫ",
     tags: ["БОКС 1Р", "ШАХМАТЫ 1Р", "ТУРНИРЫ"],
     artwork: (
-      <div className="relative w-full h-36 bg-[#e5e5e3] overflow-hidden flex items-center justify-between px-4 border border-black/10 group-hover:scale-[1.03] transition-transform duration-300">
+      <div className="relative w-full h-36 bg-[#e5e5e3] overflow-hidden flex items-center justify-between px-4 border border-black/15">
         <div className="flex flex-col gap-1">
           <span className="font-mono text-[10px] bg-[#141414] text-white px-2 py-0.5 w-fit">
             BOXING // 12 Y.O.
@@ -87,12 +104,14 @@ const DOMAINS: DomainItem[] = [
   },
   {
     num: "04",
+    tab: "FILE // LEAGUES",
     title: "Киберспорт: ACL & CISCUP",
     caption:
       "Сильный игрок в Block Strike (аналог CS2 в Roblox). Призовые места с командой, тренировочные турниры и участие во всех возможных лигах.",
+    hiddenNote: "ИНВАЙТ ЗА СКИЛЛ · ПРАКИ И ПРИЗОВЫЕ С КОМАНДОЙ",
     tags: ["BLOCK STRIKE", "ACL", "CISCUP"],
     artwork: (
-      <div className="relative w-full h-36 bg-[#0e1726] overflow-hidden flex items-center justify-center border border-black/10 group-hover:scale-[1.03] transition-transform duration-300">
+      <div className="relative w-full h-36 bg-[#0e1726] overflow-hidden flex items-center justify-center border border-black/15">
         <div
           className="absolute inset-0 opacity-25"
           style={{
@@ -118,6 +137,8 @@ const DOMAINS: DomainItem[] = [
 ];
 
 export function DomainGrid() {
+  const [activeCard, setActiveCard] = useState<string | null>(null);
+
   return (
     <section id="about" className="w-full bg-white border-b border-black/10">
       {/* Top split editorial header */}
@@ -147,43 +168,94 @@ export function DomainGrid() {
         </div>
       </div>
 
-      {/* 4-column numbered cards grid */}
+      {/* 4-column numbered dossier folder pockets */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-        {DOMAINS.map((item, idx) => (
-          <article
-            key={item.num}
-            className={`group flex flex-col justify-between p-6 md:p-7 min-h-[380px] border-b xl:border-b-0 border-black/10 hover:bg-[#fafaf8] transition-colors ${
-              idx < 3 ? "xl:border-r" : ""
-            } ${idx % 2 === 0 ? "sm:border-r xl:border-r" : ""}`}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <h3 className="text-xl sm:text-2xl font-medium tracking-tight leading-snug text-[#141414] max-w-[210px]">
-                {item.title}
-              </h3>
-              <span className="font-mono text-[10px] text-neutral-400 pt-1">
-                {item.num}
-              </span>
-            </div>
-
-            <div className="my-6">{item.artwork}</div>
-
-            <div className="flex flex-col gap-3">
-              <p className="font-mono text-[11px] leading-relaxed text-neutral-600 uppercase">
-                {item.caption}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {item.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 border border-black/10 bg-white text-neutral-600"
-                  >
-                    {t}
-                  </span>
-                ))}
+        {DOMAINS.map((item, idx) => {
+          const isOpen = activeCard === item.num;
+          return (
+            <article
+              key={item.num}
+              onMouseEnter={() => setActiveCard(item.num)}
+              onMouseLeave={() => setActiveCard(null)}
+              onClick={() => setActiveCard(isOpen ? null : item.num)}
+              className={`group flex flex-col justify-between p-6 md:p-7 min-h-[410px] border-b xl:border-b-0 border-black/10 hover:bg-[#faf8f3] transition-colors cursor-pointer ${
+                idx < 3 ? "xl:border-r" : ""
+              } ${idx % 2 === 0 ? "sm:border-r xl:border-r" : ""}`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-xl sm:text-2xl font-medium tracking-tight leading-snug text-[#141414] max-w-[210px]">
+                  {item.title}
+                </h3>
+                <span className="font-mono text-[10px] text-neutral-400 pt-1">
+                  {item.num}
+                </span>
               </div>
-            </div>
-          </article>
-        ))}
+
+              {/* Physical folder pocket sleeve with sliding paper sheet */}
+              <div
+                className="relative my-7 pt-6"
+                style={{ perspective: "900px" }}
+              >
+                {/* Back folder tab */}
+                <div className="relative bg-[#dfd5c1] border border-black/15 h-5 w-28 rounded-t-sm px-2 flex items-center paper-grain">
+                  <span className="font-mono text-[8px] font-semibold uppercase tracking-wider text-neutral-700">
+                    {item.tab}
+                  </span>
+                </div>
+
+                {/* Back pocket container */}
+                <div className="relative bg-[#e9e0ce] border border-black/15 p-2 pt-3 paper-grain">
+                  {/* Inner document sheet sliding OUT on hover/click */}
+                  <div
+                    style={{
+                      transform: isOpen
+                        ? "translateY(-22px) rotate(-1.2deg)"
+                        : "translateY(0px) rotate(0deg)",
+                    }}
+                    className="relative z-10 bg-white border border-black/15 p-1.5 paper-sheet-shadow transition-all duration-500 transition-paper"
+                  >
+                    {item.artwork}
+                    <div className="mt-1.5 px-1 py-0.5 flex items-center justify-between font-mono text-[8px] uppercase tracking-wider text-neutral-500">
+                      <span className="truncate">{item.hiddenNote}</span>
+                    </div>
+                  </div>
+
+                  {/* Front cardstock pocket lip hinging open in 3D */}
+                  <div
+                    style={{
+                      transformOrigin: "bottom center",
+                      transform: isOpen ? "rotateX(-22deg)" : "rotateX(0deg)",
+                    }}
+                    className="relative z-20 -mt-7 h-9 bg-[#f0e7d5] border-t border-black/15 px-3 flex items-center justify-between paper-grain shadow-[0_-4px_10px_rgba(0,0,0,0.06)] transition-transform duration-500 transition-paper"
+                  >
+                    <span className="font-mono text-[8px] uppercase tracking-wider text-neutral-600">
+                      ПАПКА {item.num}
+                    </span>
+                    <span className="font-mono text-[8px] uppercase tracking-wider text-[#141414]">
+                      {isOpen ? "ОТКРЫТА ▲" : "ОТКРЫТЬ ▼"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <p className="font-mono text-[11px] leading-relaxed text-neutral-600 uppercase">
+                  {item.caption}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {item.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 border border-black/10 bg-white text-neutral-600"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       {/* Bottom hairline prompt bar */}

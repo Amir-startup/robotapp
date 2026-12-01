@@ -1,308 +1,608 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-interface StackCard {
+interface ArchiveFolder {
   id: string;
-  tag: string;
+  fileNo: string;
+  tabLabel: string;
+  tabOffsetPct: number;
   category: string;
   title: string;
   subtitle: string;
-  badge: string;
+  stamp: string;
   href: string;
-  bgClass: string;
+  folderBg: string;
+  folderBackBg: string;
   textClass: string;
   accentColor: string;
-  visualType: "code" | "boxing" | "chess" | "math" | "freelance" | "esports" | "tiktok";
+  docPreviewLines: string[];
+  details: string[];
+  facts: { label: string; value: string }[];
 }
 
-const STACK_CARDS: StackCard[] = [
+const ARCHIVE_FOLDERS: ArchiveFolder[] = [
   {
     id: "tiktok",
-    tag: "MEDIA // 07",
-    category: "Медиа",
-    title: "TikTok · 2 аккаунта & Стримы",
-    subtitle: "Начинал стримить, ушёл в соревновательные лиги по рекомендации за скилл",
-    badge: "EX-STREAMER",
+    fileNo: "№ 07",
+    tabLabel: "TIKTOK // 2 АККА",
+    tabOffsetPct: 6,
+    category: "Медиа и стриминг",
+    title: "TikTok · 2 аккаунта и старт со стримов",
+    subtitle: "Забросил стриминг на старте из-за нехватки времени — заметили за скилл",
+    stamp: "ARCHIVE // MEDIA",
     href: "#esports",
-    bgClass: "bg-[#dcd7ff]",
+    folderBg: "#d6cbf8",
+    folderBackBg: "#c1b2ee",
     textClass: "text-[#141414]",
-    accentColor: "#6e44ff",
-    visualType: "tiktok",
+    accentColor: "#5b35d5",
+    docPreviewLines: ["TIKTOK: 2 АККАУНТА", "EX-STREAMER · НЕТ ВРЕМЕНИ"],
+    details: [
+      "Веду 2 аккаунта в TikTok.",
+      "Был бывшим стримером, но забросил на начальном пути, так как не хватает времени совмещать стримы с учёбой и турнирами.",
+      "Именно из-за моего высокого скилла в Block Strike меня порекомендовали, и дальше я пошёл участвовать в лигах.",
+    ],
+    facts: [
+      { label: "АККАУНТЫ", value: "2 в TikTok" },
+      { label: "СТРИМИНГ", value: "На паузе" },
+      { label: "БУСТ", value: "Инвайт за скилл" },
+    ],
   },
   {
     id: "freelance",
-    tag: "PROJECT // 06",
-    category: "Фриланс",
-    title: "Проект на 200+ человек",
-    subtitle: "Опыт на фрилансе, запуск собственного сообщества и продукта",
-    badge: "200+ USERS",
+    fileNo: "№ 06",
+    tabLabel: "ФРИЛАНС // 200+",
+    tabOffsetPct: 24,
+    category: "Опыт и проекты",
+    title: "Бывший фрилансер · Проект на 200+ людей",
+    subtitle: "Создал собственный проект, где собралось больше 200 участников",
+    stamp: "200+ USERS",
     href: "#about",
-    bgClass: "bg-[#f8f8f6]",
+    folderBg: "#eadbc0",
+    folderBackBg: "#d8c4a1",
     textClass: "text-[#141414]",
     accentColor: "#ff5c00",
-    visualType: "freelance",
+    docPreviewLines: ["PROJECT USERS: 200+", "STATUS: BUILT & LAUNCHED"],
+    details: [
+      "Работал на фрилансе, получил практический опыт разработки и работы с людьми.",
+      "Создал собственный проект, на котором собралось более 200 человек.",
+      "Сейчас фокус перенесён на учёбу, программирование и изучение физики.",
+    ],
+    facts: [
+      { label: "АУДИТОРИЯ", value: "200+ человек" },
+      { label: "ОПЫТ", value: "Экс-фрилансер" },
+      { label: "СЕЙЧАС", value: "Код и физика" },
+    ],
   },
   {
     id: "chess",
-    tag: "INTELLECT // 05",
-    category: "Шахматы",
-    title: "1 разряд по шахматам",
-    subtitle: "Выступления за школу на городских и областных турнирах",
-    badge: "RANK 1",
+    fileNo: "№ 05",
+    tabLabel: "ШАХМАТЫ // 1Р",
+    tabOffsetPct: 44,
+    category: "Интеллект и турниры",
+    title: "Шахматы · 1-й разряд",
+    subtitle: "Выступал за школу на городских и областных турнирах",
+    stamp: "1 РАЗРЯД",
     href: "#highlights",
-    bgClass: "bg-[#151517]",
+    folderBg: "#212226",
+    folderBackBg: "#151618",
     textClass: "text-white",
     accentColor: "#b8f28a",
-    visualType: "chess",
+    docPreviewLines: ["RANK: 1 РАЗРЯД", "ГОРОД И ОБЛАСТЬ ЗА ШКОЛУ"],
+    details: [
+      "Имею 1-й разряд по шахматам.",
+      "Регулярно защищал честь школы на городских и областных шахматных турнирах.",
+      "Привык просчитывать комбинации на несколько ходов вперёд — это помогает и в программировании, и в тактических шутерах.",
+    ],
+    facts: [
+      { label: "РАЗРЯД", value: "1-й разряд" },
+      { label: "УРОВЕНЬ", value: "Город и область" },
+      { label: "КОМАНДА", value: "За школу" },
+    ],
   },
   {
-    id: "math",
-    tag: "SCIENCE // 04",
-    category: "Олимпиады",
-    title: "Алгебра, Физика, Геометрия",
-    subtitle: "1–2 места на олимпиадах по алгебре и математике · Информатика",
-    badge: "1–2 PLACE",
+    id: "olympiads",
+    fileNo: "№ 04",
+    tabLabel: "ОЛИМПИАДЫ // 1–2",
+    tabOffsetPct: 62,
+    category: "Точные науки",
+    title: "Алгебра, Физика, Геометрия, Информатика",
+    subtitle: "1–2 места на олимпиадах по алгебре и математике",
+    stamp: "1–2 МЕСТА",
     href: "#about",
-    bgClass: "bg-[#ffffff]",
+    folderBg: "#d6eef4",
+    folderBackBg: "#bce0ea",
     textClass: "text-[#141414]",
-    accentColor: "#0099ff",
-    visualType: "math",
+    accentColor: "#0077cc",
+    docPreviewLines: ["ОЛИМПИАДЫ: 1–2 МЕСТА", "ФИЗИКА · АЛГЕБРА · КОД"],
+    details: [
+      "Занимал 1–2 места на олимпиадах именно по алгебре и математике.",
+      "Глубоко увлекаюсь физикой, алгеброй, информатикой и геометрией — всем, что связано с математикой.",
+      "Сейчас активно совмещаю школьную учёбу, физику и разработку.",
+    ],
+    facts: [
+      { label: "ОЛИМПИАДЫ", value: "1–2 места" },
+      { label: "ПРОФИЛЬ", value: "Алгебра и матем." },
+      { label: "ИНТЕРЕС", value: "Физика · ИКТ" },
+    ],
   },
   {
     id: "boxing",
-    tag: "SPORT // 03",
-    category: "Бокс",
-    title: "2 место на городе в 12 лет",
-    subtitle: "Боевые искусства с детства и присвоенный 1-й разряд по боксу",
-    badge: "1 РАЗРЯД",
+    fileNo: "№ 03",
+    tabLabel: "БОКС // 1 РАЗРЯД",
+    tabOffsetPct: 16,
+    category: "Спорт и характер",
+    title: "Бокс · 2 место на городе в 12 лет",
+    subtitle: "С детства в боевых искусствах, присвоен 1-й разряд",
+    stamp: "2 МЕСТО · 1Р",
     href: "#highlights",
-    bgClass: "bg-[#ff5c00]",
+    folderBg: "#f26322",
+    folderBackBg: "#d94f12",
     textClass: "text-[#141414]",
     accentColor: "#141414",
-    visualType: "boxing",
+    docPreviewLines: ["ВОЗРАСТ: 12 ЛЕТ", "2 МЕСТО НА ГОРОДЕ · 1Р"],
+    details: [
+      "В детстве занимался боевыми искусствами, что заложило базу выносливости и дисциплины.",
+      "Когда исполнилось 12 лет, занял 2 место по боксу на городских соревнованиях.",
+      "За этот результат получил/присвоил себе 1-й разряд по боксу.",
+    ],
+    facts: [
+      { label: "ВОЗРАСТ", value: "В 12 лет" },
+      { label: "ТУРНИР", value: "2 место (город)" },
+      { label: "ЗВАНИЕ", value: "1-й разряд" },
+    ],
   },
   {
-    id: "programming",
-    tag: "DEV // 02",
-    category: "Программирование",
-    title: "Амир «Tw1x» · Код & Физика",
-    subtitle: "14 лет. Сейчас полностью сфокусирован на программировании, учёбе и физике",
-    badge: "AGE 14",
+    id: "code",
+    fileNo: "№ 02",
+    tabLabel: "АМИР TW1X // КОД",
+    tabOffsetPct: 38,
+    category: "Главное досье",
+    title: "Амир «Tw1x» · 14 лет · Программирование",
+    subtitle: "Учёба, разработка и физика — без питомца, но с 100% фокусом",
+    stamp: "DOSSIER // 14 Y.O.",
     href: "#about",
-    bgClass: "bg-[#122620]",
-    textClass: "text-[#e9fff5]",
+    folderBg: "#1e342b",
+    folderBackBg: "#14241e",
+    textClass: "text-[#eefaf3]",
     accentColor: "#b8f28a",
-    visualType: "code",
+    docPreviewLines: ["ИМЯ: АМИР (TW1X)", "ВОЗРАСТ: 14 ЛЕТ · БЕЗ ПИТОМЦА"],
+    details: [
+      "Меня зовут Амир, мой псевдоним — Tw1x, мне 14 лет.",
+      "Сейчас занимаюсь учёбой, программированием и изучением физики.",
+      "Домашнего питомца нет — весь фокус направлен на знания, проекты и соревнования.",
+    ],
+    facts: [
+      { label: "ПСЕВДОНИМ", value: "Tw1x" },
+      { label: "ВОЗРАСТ", value: "14 лет" },
+      { label: "ПИТОМЕЦ", value: "Нету" },
+    ],
   },
   {
     id: "esports",
-    tag: "ESPORTS // 01",
+    fileNo: "№ 01",
+    tabLabel: "ACL & CISCUP // BS",
+    tabOffsetPct: 58,
     category: "Киберспорт",
-    title: "BLOCK STRIKE: ACL & CISCUP",
-    subtitle: "Аналог CS2 в Roblox · Призовые места с командой во всех возможных лигах",
-    badge: "PRO LEAGUE",
+    title: "BLOCK STRIKE · Лиги ACL & CISCUP",
+    subtitle: "Аналог CS2 в Roblox · Призовые места с командой во всех лигах",
+    stamp: "TOP ROSTER",
     href: "#esports",
-    bgClass: "bg-[#0d0d0f]",
+    folderBg: "#17171a",
+    folderBackBg: "#0d0d0f",
     textClass: "text-white",
-    accentColor: "#ff2e2e",
-    visualType: "esports",
+    accentColor: "#ff3838",
+    docPreviewLines: ["LEAGUES: ACL · CISCUP", "PRIZE PLACES + ПРАКИ"],
+    details: [
+      "Известный игрок в лигах по типу ACL и CISCUP по игре Block Strike (аналог Counter-Strike 2 в Roblox).",
+      "Сильный командный игрок: занимали с командой призовые места.",
+      "Играем тренировочные турниры (праки) и участвуем во всех возможных лигах.",
+    ],
+    facts: [
+      { label: "ИГРА", value: "Block Strike" },
+      { label: "ЛИГИ", value: "ACL, CISCUP и др." },
+      { label: "СТАТУС", value: "Призовые места" },
+    ],
   },
 ];
 
-function CardMiniVisual({ card }: { card: StackCard }) {
-  switch (card.visualType) {
-    case "esports":
-      return (
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-1.5 border border-red-500/40 bg-red-500/10 px-2.5 py-1 font-mono text-[10px] text-red-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
-            ACL / CISCUP
-          </div>
-          <svg viewBox="0 0 40 40" className="w-9 h-9 text-red-500 shrink-0" fill="none">
-            <circle cx="20" cy="20" r="14" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="20" cy="20" r="3" fill="currentColor" />
-            <path d="M20 2v8M20 30v8M2 20h8M30 20h8" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-        </div>
-      );
-    case "code":
-      return (
-        <div className="flex items-center gap-2 font-mono text-[10px] text-[#b8f28a] bg-black/30 px-2.5 py-1.5 border border-[#b8f28a]/25">
-          <span>const tw1x = &quot;14yo&quot;;</span>
-        </div>
-      );
-    case "boxing":
-      return (
-        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold bg-black text-white px-2.5 py-1">
-          <span>🥈 2 МЕСТО · 1 РАЗРЯД</span>
-        </div>
-      );
-    case "math":
-      return (
-        <div className="flex items-center gap-2 font-mono text-[11px] text-neutral-700 bg-neutral-100 px-2.5 py-1 border border-black/10">
-          <span>f(x) = ∑ α² + Δ</span>
-        </div>
-      );
-    case "chess":
-      return (
-        <div className="flex items-center gap-2 font-mono text-[10px] text-[#b8f28a] border border-white/15 px-2.5 py-1">
-          <span>♞ 1 РАЗРЯД · ОБЛАСТЬ</span>
-        </div>
-      );
-    case "freelance":
-      return (
-        <div className="flex items-center gap-2 font-mono text-[10px] text-[#141414] bg-[#c6f1f7] px-2.5 py-1 border border-black/10">
-          <span>USERS: 200+</span>
-        </div>
-      );
-    case "tiktok":
-      return (
-        <div className="flex items-center gap-2 font-mono text-[10px] text-[#141414] bg-white/80 px-2.5 py-1 border border-black/10">
-          <span>2 TIKTOK ACCS</span>
-        </div>
-      );
-  }
-}
-
 export function HeroStack() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
 
-  const activeCard =
-    hoveredIdx !== null ? STACK_CARDS[hoveredIdx] : STACK_CARDS[STACK_CARDS.length - 1];
+  const activeFolder =
+    hoveredIdx !== null
+      ? ARCHIVE_FOLDERS[hoveredIdx]
+      : ARCHIVE_FOLDERS[ARCHIVE_FOLDERS.length - 1];
+
+  const openedFolder = openIdx !== null ? ARCHIVE_FOLDERS[openIdx] : null;
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenIdx(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100vh-44px)] w-full bg-[#ededeb] border-b border-black/10 flex flex-col justify-between overflow-hidden px-4 md:px-8 py-6"
+      className="relative min-h-[calc(100vh-44px)] w-full bg-[#e8e6e1] border-b border-black/10 flex flex-col justify-between overflow-hidden px-4 md:px-8 py-6"
     >
-      {/* Subtle architectural crosshairs in background */}
+      {/* Subtle desk surface grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0 opacity-35 paper-grain"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-25"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(0,0,0,0.14) 1px, transparent 0)",
-          backgroundSize: "32px 32px",
+            "radial-gradient(circle at 1px 1px, rgba(0,0,0,0.16) 1px, transparent 0)",
+          backgroundSize: "28px 28px",
         }}
       />
 
-      {/* Top row mobile summary */}
+      {/* Mobile header */}
       <div className="relative z-10 flex items-center justify-between md:hidden pb-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-            Профиль // Tw1x
+          <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
+            АРХИВ ПАПОК // TW1X
           </p>
           <h1 className="text-xl font-semibold tracking-tight text-[#141414]">
             Амир «Tw1x»
           </h1>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider bg-white border border-black/10 px-2.5 py-1">
-          7 разделов
+        <span className="font-mono text-[10px] uppercase tracking-wider bg-[#f4ebd9] border border-black/15 px-2.5 py-1">
+          7 папок
         </span>
       </div>
 
-      {/* Main 3-column stage matching the video hero */}
-      <div className="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-[180px_1fr_180px] lg:grid-cols-[220px_1fr_220px] items-center gap-6 max-w-[1400px] w-full mx-auto">
-        {/* Left column label */}
-        <div className="hidden md:flex flex-col gap-1 self-center">
+      {/* Main 3-column Physical Archive Cabinet stage */}
+      <div className="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-[190px_1fr_190px] lg:grid-cols-[230px_1fr_230px] items-center gap-6 max-w-[1400px] w-full mx-auto">
+        {/* Left info */}
+        <div className="hidden md:flex flex-col gap-1.5 self-center">
           <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-            {activeCard.category}
+            {activeFolder.fileNo} · {activeFolder.category}
           </span>
-          <h1 className="text-xl lg:text-2xl font-semibold tracking-tight text-[#141414] transition-all duration-200">
+          <h1 className="text-xl lg:text-2xl font-semibold tracking-tight text-[#141414]">
             Амир «Tw1x»
           </h1>
-          <p className="text-xs text-neutral-500 leading-relaxed mt-1 max-w-[190px]">
-            14 лет. Код, олимпиадная математика, физика, разряды и лиги.
+          <p className="text-xs text-neutral-600 leading-relaxed mt-1 max-w-[205px]">
+            Наведи на папку, чтобы выдвинуть листы, или нажми, чтобы раскрыть архивное
+            дело на столе.
           </p>
+          <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] text-[#141414] bg-white/70 border border-black/10 px-2 py-1 w-fit">
+            <span
+              className="w-2 h-2 rounded-full"
+              style={{ backgroundColor: activeFolder.accentColor }}
+            />
+            <span>{activeFolder.stamp}</span>
+          </div>
         </div>
 
-        {/* Center 3D Perspective Stack */}
+        {/* Center 3D Physical Archive Folders Stack */}
         <div
-          className="relative flex flex-col items-center justify-center py-4 md:py-2"
-          style={{ perspective: "1200px" }}
+          className="relative flex flex-col items-center justify-center py-6 md:py-4"
+          style={{ perspective: "1300px" }}
         >
-          <div className="w-full max-w-[540px] flex flex-col items-center">
-            {STACK_CARDS.map((card, idx) => {
+          <div className="w-full max-w-[560px] flex flex-col items-center">
+            {ARCHIVE_FOLDERS.map((folder, idx) => {
               const isHovered = hoveredIdx === idx;
               const isAnyHovered = hoveredIdx !== null;
-              const widthPercent = 66 + idx * 5.5;
-              const overlapMargin = idx === 0 ? 0 : -26;
+              const widthPercent = 72 + idx * 4.5;
+              const overlapMargin = idx === 0 ? 0 : -14;
 
               return (
-                <a
-                  key={card.id}
-                  href={card.href}
+                <button
+                  key={folder.id}
+                  type="button"
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
+                  onClick={() => setOpenIdx(idx)}
                   style={{
                     width: `${Math.min(widthPercent, 100)}%`,
                     marginTop: `${overlapMargin}px`,
                     zIndex: isHovered ? 40 : idx + 1,
                     transform: isHovered
-                      ? "translateY(-14px) scale(1.03) rotateX(0deg)"
+                      ? "translateY(-18px) scale(1.025)"
                       : isAnyHovered && hoveredIdx !== null && idx > hoveredIdx
-                      ? "translateY(12px) rotateX(10deg)"
-                      : "rotateX(12deg)",
+                      ? "translateY(14px)"
+                      : "translateY(0px)",
                   }}
-                  className={`group relative block border border-black/15 shadow-[0_12px_30px_rgba(0,0,0,0.12)] transition-all duration-300 ease-out cursor-pointer ${card.bgClass} ${card.textClass}`}
+                  className="group relative text-left cursor-pointer transition-all duration-500 transition-paper preserve-3d focus:outline-none"
                 >
-                  {/* Mini browser / window top bar */}
-                  <div className="flex items-center justify-between px-3 py-1.5 border-b border-current/10 text-[9px] font-mono uppercase tracking-wider opacity-75">
-                    <div className="flex items-center gap-1.5">
+                  {/* 1. Back cover + die-cut physical top tab */}
+                  <div
+                    style={{ backgroundColor: folder.folderBackBg }}
+                    className="relative h-6 w-full rounded-t-sm border-x border-t border-black/20 paper-grain"
+                  >
+                    {/* Physical staggered folder tab */}
+                    <div
+                      style={{
+                        left: `${folder.tabOffsetPct}%`,
+                        backgroundColor: folder.folderBackBg,
+                      }}
+                      className={`absolute -top-5 h-5 px-2.5 flex items-center gap-1.5 rounded-t-md border-x border-t border-black/25 shadow-[0_-2px_6px_rgba(0,0,0,0.06)] ${folder.textClass}`}
+                    >
                       <span
-                        className="w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: card.accentColor }}
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: folder.accentColor }}
                       />
-                      <span>{card.tag}</span>
+                      <span className="font-mono text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
+                        {folder.tabLabel}
+                      </span>
                     </div>
-                    <span>{card.badge}</span>
                   </div>
 
-                  {/* Card body */}
-                  <div className="px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <h2 className="text-sm sm:text-base font-semibold tracking-tight truncate">
-                        {card.title}
-                      </h2>
-                      <p className="text-[11px] opacity-75 truncate mt-0.5">
-                        {card.subtitle}
-                      </p>
+                  {/* 2. Inner crisp paper sheets peeking out & sliding UP on hover */}
+                  <div className="relative w-full h-0 overflow-visible">
+                    {/* Back paper sheet */}
+                    <div
+                      style={{
+                        transform: isHovered
+                          ? "translateY(-26px) rotate(-1.6deg)"
+                          : "translateY(-6px) rotate(-0.4deg)",
+                      }}
+                      className="pointer-events-none absolute left-[7%] right-[14%] top-0 h-14 bg-[#fcfaf5] border border-black/15 paper-sheet-shadow transition-all duration-500 transition-paper px-3 py-1.5"
+                    >
+                      <div className="h-1.5 w-20 bg-neutral-200 mb-1.5" />
+                      <div className="font-mono text-[8px] uppercase tracking-wider text-neutral-500 truncate">
+                        {folder.docPreviewLines[0]}
+                      </div>
                     </div>
-                    <CardMiniVisual card={card} />
+
+                    {/* Front ruled paper sheet with paperclip */}
+                    <div
+                      style={{
+                        transform: isHovered
+                          ? "translateY(-34px) rotate(1.4deg)"
+                          : "translateY(-9px) rotate(0.5deg)",
+                      }}
+                      className="pointer-events-none absolute left-[18%] right-[6%] top-0 h-16 bg-white border border-black/15 paper-sheet-shadow transition-all duration-500 transition-paper px-3 py-2 flex flex-col justify-between"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[8px] font-semibold uppercase tracking-wider text-[#141414]">
+                          {folder.docPreviewLines[1]}
+                        </span>
+                        {/* Metal paperclip */}
+                        <span className="w-3 h-4 rounded-full border border-neutral-400 -mt-3 bg-transparent" />
+                      </div>
+                      <div className="space-y-1">
+                        <div className="h-px w-full bg-sky-200/70" />
+                        <div className="h-px w-4/5 bg-sky-200/70" />
+                      </div>
+                    </div>
                   </div>
-                </a>
+
+                  {/* 3. Front hinged folder pocket flap (opens toward viewer in 3D on hover!) */}
+                  <div
+                    style={{
+                      backgroundColor: folder.folderBg,
+                      transformOrigin: "bottom center",
+                      transform: isHovered
+                        ? "perspective(900px) rotateX(-24deg)"
+                        : "perspective(900px) rotateX(-4deg)",
+                    }}
+                    className={`relative z-20 w-full border border-black/20 rounded-b-sm px-4 py-3.5 sm:px-5 sm:py-4 folder-pocket-shadow paper-grain transition-all duration-500 transition-paper ${folder.textClass}`}
+                  >
+                    {/* Physical fold crease line near top edge */}
+                    <div className="absolute top-1.5 left-3 right-3 h-px bg-black/10" />
+
+                    <div className="flex items-center justify-between gap-3 pt-1">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-wider opacity-75">
+                          <span>{folder.fileNo}</span>
+                          <span>·</span>
+                          <span>{folder.category}</span>
+                        </div>
+                        <h2 className="text-sm sm:text-base font-semibold tracking-tight truncate mt-0.5">
+                          {folder.title}
+                        </h2>
+                        <p className="text-[11px] opacity-80 truncate mt-0.5">
+                          {folder.subtitle}
+                        </p>
+                      </div>
+
+                      {/* Stamped badge + open hint */}
+                      <div className="shrink-0 flex flex-col items-end gap-1">
+                        <span
+                          style={{ borderColor: folder.accentColor }}
+                          className="font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 border border-dashed bg-white/15"
+                        >
+                          {folder.stamp}
+                        </span>
+                        <span className="font-mono text-[8px] uppercase tracking-wider opacity-60 group-hover:opacity-100 transition-opacity">
+                          ОТКРЫТЬ ↗
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </button>
               );
             })}
           </div>
         </div>
 
-        {/* Right column count */}
+        {/* Right info */}
         <div className="hidden md:flex flex-col items-end text-right self-center">
           <span className="text-sm font-medium text-[#141414]">
-            7 направлений
+            7 архивных папок
           </span>
           <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 mt-1">
-            Наведи на карточку ↑
+            Кликни по папке для открытия
           </span>
         </div>
       </div>
 
-      {/* Bottom edge bar matching the video */}
+      {/* Bottom edge bar */}
       <div className="relative z-10 flex items-end justify-between pt-6 max-w-[1400px] w-full mx-auto">
-        <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-500 leading-snug">
-          <div>АМИР · TW1X · 14 ЛЕТ</div>
-          <div>CODE · MATH · PHYSICS · ESPORTS</div>
+        <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-600 leading-snug">
+          <div>АРХИВ TW1X // АМИР · 14 ЛЕТ</div>
+          <div>НАЖМИ НА ЛЮБУЮ ПАПКУ, ЧТОБЫ ДОСТАТЬ ДОКУМЕНТЫ</div>
         </div>
 
         <a
           href="#about"
-          className="inline-flex items-center gap-2 bg-white border border-black/15 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-[#141414] hover:bg-[#141414] hover:text-white transition-colors shadow-xs"
+          className="inline-flex items-center gap-2 bg-white border border-black/20 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-[#141414] hover:bg-[#141414] hover:text-white transition-colors shadow-xs"
         >
           <span className="w-1.5 h-1.5 bg-[#ff5c00]" />
-          <span>СМОТРЕТЬ ВСЁ</span>
+          <span>ВСЕ РАЗДЕЛЫ ↓</span>
         </a>
       </div>
+
+      {/* REALISTIC OPENED DESK ARCHIVE FOLDER MODAL */}
+      {openedFolder && openIdx !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setOpenIdx(null)}
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl animate-desk-open"
+          >
+            {/* Top protruding folder tab on the opened dossier */}
+            <div className="flex items-end justify-between px-4">
+              <div
+                style={{ backgroundColor: openedFolder.folderBackBg }}
+                className={`px-4 py-1.5 rounded-t-md border-x border-t border-black/30 font-mono text-[10px] font-semibold uppercase tracking-wider ${openedFolder.textClass}`}
+              >
+                {openedFolder.fileNo} · {openedFolder.tabLabel}
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpenIdx(null)}
+                className="bg-white border border-black/20 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#141414] hover:bg-[#141414] hover:text-white transition-colors cursor-pointer"
+              >
+                ЗАКРЫТЬ ПАПКУ [ESC]
+              </button>
+            </div>
+
+            {/* Two-leaf physical folder open flat on desk */}
+            <div
+              style={{ backgroundColor: openedFolder.folderBg }}
+              className="relative grid grid-cols-1 md:grid-cols-2 border border-black/30 shadow-2xl paper-grain overflow-hidden"
+            >
+              {/* Realistic central spine crease shadow */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-6 z-20"
+                style={{
+                  background:
+                    "linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0.16) 50%, rgba(0,0,0,0))",
+                }}
+              />
+
+              {/* LEFT LEAF: Inside folder pocket & stamped index summary */}
+              <div
+                className={`relative p-6 sm:p-8 flex flex-col justify-between gap-6 border-b md:border-b-0 md:border-r border-black/15 ${openedFolder.textClass}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] uppercase tracking-wider opacity-75">
+                      ДЕЛО // {openedFolder.fileNo}
+                    </span>
+                    <span
+                      style={{ borderColor: openedFolder.accentColor }}
+                      className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 border-2 border-dashed -rotate-2 bg-white/15"
+                    >
+                      {openedFolder.stamp}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight mt-4">
+                    {openedFolder.title}
+                  </h3>
+                  <p className="text-sm opacity-85 mt-2 leading-relaxed">
+                    {openedFolder.subtitle}
+                  </p>
+                </div>
+
+                {/* Inner card pocket at bottom of left leaf */}
+                <div className="bg-black/10 border border-black/15 p-4 backdrop-blur-xs">
+                  <div className="font-mono text-[9px] uppercase tracking-wider opacity-70 mb-2">
+                    КЛЮЧЕВЫЕ ДАННЫЕ КАРТОЧКИ
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {openedFolder.facts.map((fact) => (
+                      <div key={fact.label} className="bg-white/85 text-[#141414] p-2 border border-black/10">
+                        <div className="font-mono text-[8px] uppercase text-neutral-500">
+                          {fact.label}
+                        </div>
+                        <div className="font-mono text-[10px] font-semibold mt-0.5">
+                          {fact.value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT LEAF: Crisp white archival paper sheet clipped inside */}
+              <div className="p-5 sm:p-7 flex flex-col justify-between bg-black/5">
+                <div className="relative bg-[#fcfaf5] text-[#141414] border border-black/15 p-5 sm:p-6 paper-sheet-shadow animate-sheet-unfold">
+                  {/* Metallic clip at top of paper */}
+                  <div className="absolute -top-2.5 right-6 w-4 h-7 rounded-full border-2 border-neutral-400 bg-transparent pointer-events-none" />
+
+                  <div className="flex items-center justify-between border-b border-black/10 pb-3 mb-4 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                    <span>ДОКУМЕНТ // АМИР «TW1X»</span>
+                    <span>14 ЛЕТ</span>
+                  </div>
+
+                  <ul className="space-y-3 text-sm leading-relaxed text-[#141414]">
+                    {openedFolder.details.map((line, i) => (
+                      <li key={line} className="flex items-start gap-2.5">
+                        <span className="font-mono text-[10px] text-neutral-400 pt-1">
+                          0{i + 1}
+                        </span>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 pt-4 border-t border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+                    <a
+                      href={openedFolder.href}
+                      onClick={() => setOpenIdx(null)}
+                      className="inline-flex items-center gap-2 bg-[#141414] text-white font-mono text-[10px] uppercase tracking-wider px-3.5 py-2 hover:bg-[#ff5c00] transition-colors"
+                    >
+                      <span>ПЕРЕЙТИ К РАЗДЕЛУ</span>
+                      <span>↓</span>
+                    </a>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenIdx(
+                            (openIdx - 1 + ARCHIVE_FOLDERS.length) % ARCHIVE_FOLDERS.length
+                          )
+                        }
+                        className="font-mono text-[10px] uppercase px-2.5 py-1.5 border border-black/15 bg-white hover:bg-neutral-100 cursor-pointer"
+                      >
+                        ← ПРЕД
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenIdx((openIdx + 1) % ARCHIVE_FOLDERS.length)
+                        }
+                        className="font-mono text-[10px] uppercase px-2.5 py-1.5 border border-black/15 bg-white hover:bg-neutral-100 cursor-pointer"
+                      >
+                        СЛЕД →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
