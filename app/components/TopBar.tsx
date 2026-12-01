@@ -77,8 +77,11 @@ export function TopBar() {
         <a href="#about" className="hover:text-[#141414] transition-colors">
           ОБО МНЕ
         </a>
-        <a href="#highlights" className="hover:text-[#141414] transition-colors">
-          РАЗРЯДЫ
+        <a href="#lab" className="hover:text-[#141414] transition-colors">
+          ЛАБ
+        </a>
+        <a href="#timeline" className="hover:text-[#141414] transition-colors">
+          ПУТЬ
         </a>
         <a href="#esports" className="hover:text-[#141414] transition-colors">
           ЛИГИ
